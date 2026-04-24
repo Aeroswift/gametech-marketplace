@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Catalog · GameTech{% endblock %}
+{% block content %}
+<h1>Game catalog</h1>
+
+<form method="get" class="card" style="margin-bottom:16px;">
+  <div class="form-row">
+    <div><label>Search</label>{{ form.q }}</div>
+    <div><label>Genre</label>{{ form.genre }}</div>
+    <div><label>Platform</label>{{ form.platform }}</div>
+    <div><label>Max price</label>{{ form.max_price }}</div>
+    <button class="btn" type="submit">Filter</button>
+  </div>
+</form>
+
+<div class="grid cols-3">
+  {% for g in games %}
+    <a class="card" href="{% url 'marketplace:game_detail' g.pk %}" style="color:inherit;">
+      <div class="flex" style="justify-content:space-between;">
+        <h3>{{ g.title }}</h3>
+        <span class="price">${{ g.price }}</span>
+      </div>
+      <div class="muted">{{ g.publisher.company_name }} · {{ g.release_date }}</div>
+      <div class="space">
+        {% for gn in g.genres.all %}<span class="tag">{{ gn.genre_name }}</span>{% endfor %}
+      </div>
+      <div class="space muted" style="font-size:13px;">
+        <span class="star">★</span>
+        {% if g.avg_rating %}{{ g.avg_rating|floatformat:2 }}{% else %}—{% endif %}
+        · {{ g.review_count }} review{{ g.review_count|pluralize }}
+        · {{ g.dlc_count }} DLC{{ g.dlc_count|pluralize }}
+      </div>
+    </a>
+  {% empty %}
+    <p class="muted">No games match your filters.</p>
+  {% endfor %}
+</div>
+{% endblock %}

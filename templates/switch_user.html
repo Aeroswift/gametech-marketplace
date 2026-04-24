@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Switch user{% endblock %}
+{% block content %}
+<h1>Switch active user</h1>
+<p class="muted">This is a demo shortcut: pick any seeded account to act as
+   them. Gamers, Developers, and Admins each unlock different pages.</p>
+
+<form method="post" class="card">
+  {% csrf_token %}
+  <div class="form-row">
+    <div>
+      <label>User</label>
+      <select name="user_id" class="input" style="min-width:320px;">
+        {% regroup users by role as role_groups %}
+        {% for group in role_groups %}
+          <optgroup label="{{ group.grouper|title }}s">
+            {% for u in group.list %}
+              <option value="{{ u.pk }}">
+                [{{ group.grouper }}] {{ u.username }} — {{ u.email }}
+              </option>
+            {% endfor %}
+          </optgroup>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn" type="submit">Act as this user</button>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<form method="post" class="card">
+  {% csrf_token %}
+  <h3>Pick games</h3>
+  <div>{{ form.games }}</div>
+  {% if form.games.errors %}<div class="muted" style="color:var(--bad);">{{ form.games.errors }}</div>{% endif %}
+  <h3 class="space">Payment method</h3>
+  <div>{{ form.payment_method }}</div>
+  <div class="space"><button class="btn" type="submit">Place order</button></div>
+</form>
+{% endblock %}

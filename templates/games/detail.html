@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}{{ game.title }} · GameTech{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="flex" style="justify-content:space-between;">
+    <h1>{{ game.title }}</h1>
+    <span class="price">${{ game.price }}</span>
+  </div>
+  <div class="muted">
+    {{ game.publisher.company_name }} · released {{ game.release_date }} ·
+    ESRB {{ game.age_rating }}
+  </div>
+
+  <div class="space">
+    {% for gn in game.genres.all %}<span class="tag">{{ gn.genre_name }}</span>{% endfor %}
+  </div>
+
+  <div class="space flex">
+    <span class="star">★</span>
+    {% if avg_rating %}{{ avg_rating }}{% else %}—{% endif %}
+    <span class="muted">· {{ review_count }} review{{ review_count|pluralize }}</span>
+    <span class="muted">· {{ game.total_dlcs }} DLC{{ game.total_dlcs|pluralize }}</span>
+  </div>
+
+  {% if active_role == 'GAMER' %}
+    <div class="space">
+      <a class="btn" href="{% url 'marketplace:write_review' game.pk %}">Write a review</a>
+      <a class="btn ghost" href="{% url 'marketplace:checkout' %}">Buy now</a>
+    </div>
+  {% endif %}
+</div>
+
+<div class="grid cols-2 space">
+  <div class="card">
+    <h3>Developers</h3>
+    <ul>
+      {% for d in developers %}
+        <li>{{ d.studio_name }} <span class="muted">— {{ d.publisher.company_name }}</span></li>
+      {% empty %}
+        <li class="muted">Unknown</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Platforms</h3>
+    <ul>
+      {% for p in platforms %}
+        <li>
+          <strong>{{ p.platform_name }}</strong>
+          <span class="muted">
+            · {{ p.min_os|default:"—" }} · {{ p.min_cpu|default:"—" }}
+            · {{ p.min_gpu|default:"—" }}
+            {% if p.min_ram %}· {{ p.min_ram }} GB RAM{% endif %}
+          </span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+<div class="grid cols-2 space">
+  <div class="card">
+    <h3>Languages</h3>
+    <div>
+      {% for l in languages %}<span class="tag">{{ l }}</span>{% empty %}<span class="muted">—</span>{% endfor %}
+    </div>
+  </div>
+  <div class="card">
+    <h3>DLCs</h3>
+    {% if dlcs %}
+      <table>
+        <tr><th>#</th><th>Title</th><th>Price</th><th>Size</th></tr>
+        {% for d in dlcs %}
+          <tr><td>{{ d.dlc_num }}</td><td>{{ d.title }}</td>
+              <td>${{ d.price }}</td><td>{{ d.content_size }} MB</td></tr>
+        {% endfor %}
+      </table>
+    {% else %}<span class="muted">No DLCs yet.</span>{% endif %}
+  </div>
+</div>
+
+<div class="card space">
+  <h3>Achievements</h3>
+  {% if achievements %}
+    <ul>
+      {% for a in achievements %}
+        <li><strong>{{ a.name }}</strong>
+          <span class="muted">— {{ a.description }} (+{{ a.point_value }} pts)</span></li>
+      {% endfor %}
+    </ul>
+  {% else %}<span class="muted">No achievements.</span>{% endif %}
+</div>
+
+<h2>Reviews</h2>
+{% for r in reviews %}
+  <div class="card" style="margin-bottom:10px;">
+    <div class="flex" style="justify-content:space-between;">
+      <strong>{{ r.gamer.user.username }}</strong>
+      <span><span class="star">★</span> {{ r.star_rating }}</span>
+    </div>
+    <div class="muted" style="font-size:12px;">{{ r.last_updated }}
+      {% if r.moderator %}· moderated by {{ r.moderator.user.username }}{% endif %}</div>
+    <p>{{ r.comment_text }}</p>
+  </div>
+{% empty %}
+  <p class="muted">Be the first to review {{ game.title }}.</p>
+{% endfor %}
+{% endblock %}

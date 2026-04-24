@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.order_id }}{% endblock %}
+{% block content %}
+<h1>Order #{{ order.order_id }}</h1>
+<div class="card">
+  <div class="muted">
+    {{ order.order_date|date:"Y-m-d H:i" }} · {{ order.payment_method }}
+  </div>
+  <h3 class="space">Line items</h3>
+  <table>
+    <tr><th>#</th><th>Game</th><th>Publisher</th><th>Sale price</th>
+        <th>Discount</th><th>Net</th></tr>
+    {% for t in txns %}
+      <tr>
+        <td>{{ t.transaction_num }}</td>
+        <td><a href="{% url 'marketplace:game_detail' t.game.pk %}">{{ t.game.title }}</a></td>
+        <td>{{ t.game.publisher.company_name }}</td>
+        <td>${{ t.sale_price }}</td>
+        <td>{{ t.discount_applied }}%</td>
+        <td>${{ t.effective_price|floatformat:2 }}</td>
+      </tr>
+    {% endfor %}
+    <tr><td colspan="5" style="text-align:right;"><strong>Total</strong></td>
+        <td><strong>${{ order.total_amount }}</strong></td></tr>
+  </table>
+</div>
+{% endblock %}

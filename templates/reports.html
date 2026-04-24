@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Reports · GameTech{% endblock %}
+{% block content %}
+<h1>Reports</h1>
+<p class="muted">These mirror the complex-DML queries in
+   <code>sql/gametech_marketplace.sql</code> (Section 6).</p>
+
+<h2>Top-rated games (≥2 reviews)</h2>
+<table>
+  <tr><th>Title</th><th>Avg rating</th><th>Reviews</th></tr>
+  {% for g in top_rated %}
+    <tr><td><a href="{% url 'marketplace:game_detail' g.pk %}">{{ g.title }}</a></td>
+        <td><span class="star">★</span> {{ g.avg_rating|floatformat:2 }}</td>
+        <td>{{ g.review_count }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Revenue by publisher</h2>
+<table>
+  <tr><th>Publisher</th><th>Titles</th><th>Units sold</th><th>Gross revenue</th></tr>
+  {% for p in revenue_by_publisher %}
+    <tr><td>{{ p.company_name }}</td>
+        <td>{{ p.title_count }}</td>
+        <td>{{ p.units_sold }}</td>
+        <td>${% if p.gross_revenue %}{{ p.gross_revenue|floatformat:2 }}{% else %}0.00{% endif %}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Top spenders</h2>
+<table>
+  <tr><th>Gamer</th><th>Orders</th><th>Lifetime spend</th></tr>
+  {% for s in top_spenders %}
+    <tr><td>{{ s.username }}</td><td>{{ s.order_count }}</td>
+        <td>${{ s.lifetime_spend|floatformat:2 }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Unreviewed games</h2>
+<div>
+  {% for g in unreviewed %}
+    <a class="tag" href="{% url 'marketplace:game_detail' g.pk %}">{{ g.title }}</a>
+  {% empty %}<span class="muted">Every game has at least one review.</span>{% endfor %}
+</div>
+
+<h2>Most unlocked achievements</h2>
+<table>
+  <tr><th>Achievement</th><th>Game</th><th>Unlocks</th></tr>
+  {% for a in top_achievements %}
+    <tr><td>{{ a.name }}</td><td>{{ a.game.title }}</td>
+        <td>{{ a.times_unlocked }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

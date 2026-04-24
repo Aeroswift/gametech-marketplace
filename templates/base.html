@@ -1,0 +1,46 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}GameTech Marketplace{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="navbar">
+  <a class="brand" href="{% url 'marketplace:home' %}">GameTech</a>
+  <nav>
+    <a href="{% url 'marketplace:game_list' %}">Catalog</a>
+    <a href="{% url 'marketplace:order_list' %}">Orders</a>
+    <a href="{% url 'marketplace:review_list' %}">Reviews</a>
+    <a href="{% url 'marketplace:reports' %}">Reports</a>
+    {% if active_role == 'GAMER' %}
+      <a href="{% url 'marketplace:gamer_dashboard' %}">My Profile</a>
+      <a href="{% url 'marketplace:checkout' %}">Checkout</a>
+    {% elif active_role == 'DEVELOPER' %}
+      <a href="{% url 'marketplace:developer_dashboard' %}">Studio</a>
+    {% elif active_role == 'ADMIN' %}
+      <a href="{% url 'marketplace:admin_dashboard' %}">Admin</a>
+    {% endif %}
+  </nav>
+  <div class="whoami">
+    {% if active_user %}
+      <span>{{ active_user.username }}</span>
+      <span class="role-pill">{{ active_role }}</span>
+    {% else %}
+      <span>Not signed in</span>
+    {% endif %}
+    <a href="{% url 'marketplace:switch_user' %}" class="btn ghost" style="padding:4px 10px;font-size:12px;">Switch user</a>
+  </div>
+</header>
+<main>
+  {% if messages %}
+    <ul class="messages">
+      {% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer>GameTech Marketplace · CS4354 · Team DataBased</footer>
+</body>
+</html>

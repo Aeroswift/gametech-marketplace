@@ -1,0 +1,41 @@
+# --- Python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+
+# --- Virtualenvs -----------------------------------------------------------
+.venv/
+venv/
+env/
+
+# --- Django ----------------------------------------------------------------
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# --- Secrets (NEVER commit the real .env) ----------------------------------
+.env
+!.env.example
+
+# --- macOS / Windows noise -------------------------------------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --- Editors / IDEs --------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- Build artifacts -------------------------------------------------------
+*.so
+*.egg-info/
+dist/
+build/
+
+# --- Stray duplicates in this repo ----------------------------------------
+.env.example.txt

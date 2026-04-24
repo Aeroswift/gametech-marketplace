@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Home · GameTech Marketplace{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Discover, play, and review.</h1>
+  <p>GameTech Marketplace is a full relational database + Django application
+     connecting gamers, developers, publishers, and admins. Explore the
+     catalog, browse reviews, and see live reports driven by SQL.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">{{ stats.games }}</div><div class="l">Games</div></div>
+    <div class="stat"><div class="n">{{ stats.publishers }}</div><div class="l">Publishers</div></div>
+    <div class="stat"><div class="n">{{ stats.gamers }}</div><div class="l">Gamers</div></div>
+    <div class="stat"><div class="n">{{ stats.orders }}</div><div class="l">Orders</div></div>
+  </div>
+</section>
+
+<h2>Top rated</h2>
+<div class="grid cols-3">
+  {% for g in top_games %}
+    <a class="card" href="{% url 'marketplace:game_detail' g.pk %}" style="color:inherit;">
+      <div class="flex" style="justify-content:space-between;">
+        <h3>{{ g.title }}</h3>
+        <span class="price">${{ g.price }}</span>
+      </div>
+      <div class="muted">{{ g.publisher.company_name }}</div>
+      <div class="space">
+        <span class="star">★</span> {{ g.avg_rating|floatformat:2 }}
+        <span class="muted">· {{ g.review_count }} reviews</span>
+      </div>
+    </a>
+  {% empty %}
+    <p class="muted">No ratings yet — check back later.</p>
+  {% endfor %}
+</div>
+
+<h2>New releases</h2>
+<div class="grid cols-3">
+  {% for g in new_releases %}
+    <a class="card" href="{% url 'marketplace:game_detail' g.pk %}" style="color:inherit;">
+      <div class="flex" style="justify-content:space-between;">
+        <h3>{{ g.title }}</h3>
+        <span class="price">${{ g.price }}</span>
+      </div>
+      <div class="muted">{{ g.publisher.company_name }} · {{ g.release_date }}</div>
+      <div class="space">
+        {% for gn in g.genres.all %}<span class="tag">{{ gn.genre_name }}</span>{% endfor %}
+      </div>
+    </a>
+  {% endfor %}
+</div>
+{% endblock %}

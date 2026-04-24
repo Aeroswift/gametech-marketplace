@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Orders · GameTech{% endblock %}
+{% block content %}
+<h1>Orders</h1>
+<table>
+  <tr><th>#</th><th>Date</th><th>Gamer</th><th>Payment</th><th>Total</th><th></th></tr>
+  {% for o in orders %}
+    <tr>
+      <td>{{ o.order_id }}</td>
+      <td class="muted">{{ o.order_date|date:"Y-m-d H:i" }}</td>
+      <td>{{ o.gamer.user.username }}</td>
+      <td>{{ o.payment_method }}</td>
+      <td>${{ o.total_amount }}</td>
+      <td><a href="{% url 'marketplace:order_detail' o.pk %}">view</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6" class="muted">No orders yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

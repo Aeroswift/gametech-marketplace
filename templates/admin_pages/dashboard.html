@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<h1>Admin dashboard</h1>
+
+<h2>Moderation queue</h2>
+<table>
+  <tr><th>#</th><th>Game</th><th>Author</th><th>Rating</th>
+      <th>Comment</th><th>When</th><th></th></tr>
+  {% for r in unmoderated %}
+    <tr>
+      <td>{{ r.review_id }}</td>
+      <td><a href="{% url 'marketplace:game_detail' r.game.pk %}">{{ r.game.title }}</a></td>
+      <td>{{ r.gamer.user.username }}</td>
+      <td><span class="star">★</span> {{ r.star_rating }}</td>
+      <td>{{ r.comment_text|truncatechars:80 }}</td>
+      <td class="muted">{{ r.last_updated|date:"Y-m-d H:i" }}</td>
+      <td>
+        <form method="post" action="{% url 'marketplace:moderate_review' r.pk %}"
+              style="display:inline;">
+          {% csrf_token %}
+          <button class="btn" type="submit">Claim</button>
+        </form>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7" class="muted">No unmoderated reviews.</td></tr>
+  {% endfor %}
+</table>
+
+<h2>User activity</h2>
+<table>
+  <tr><th>User</th><th>Email</th><th>Status</th><th>Role</th>
+      <th>Orders</th><th>Reviews</th></tr>
+  {% for u in user_activity %}
+    <tr>
+      <td>{{ u.username }}</td>
+      <td class="muted">{{ u.email }}</td>
+      <td>{{ u.account_status }}</td>
+      <td><span class="role-pill">{{ u.role }}</span></td>
+      <td>{{ u.order_count }}</td>
+      <td>{{ u.review_count }}</td>
+    </tr>
+  {% endfor %}
+</table>
+{% endblock %}

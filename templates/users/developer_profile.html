@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Studio · {{ dev.studio_name }}{% endblock %}
+{% block content %}
+<h1>{{ dev.studio_name }}</h1>
+<div class="card">
+  <div class="muted">
+    {{ dev.user.email }} · Publisher: <strong>{{ dev.publisher.company_name }}</strong>
+    · Tax ID: {{ dev.dev_tax_id }}
+  </div>
+  {% if dev.website_url %}<div><a href="{{ dev.website_url }}">{{ dev.website_url }}</a></div>{% endif %}
+</div>
+
+<h2>Games I've worked on</h2>
+<div class="grid cols-3">
+  {% for g in games %}
+    <a class="card" href="{% url 'marketplace:game_detail' g.pk %}" style="color:inherit;">
+      <div class="flex" style="justify-content:space-between;">
+        <h3>{{ g.title }}</h3>
+        <span class="price">${{ g.price }}</span>
+      </div>
+      <div class="muted" style="font-size:13px;">
+        <span class="star">★</span>
+        {% if g.avg_rating %}{{ g.avg_rating|floatformat:2 }}{% else %}—{% endif %}
+        · {{ g.review_count }} reviews · {{ g.dlc_count }} DLCs
+      </div>
+    </a>
+  {% empty %}
+    <p class="muted">No credits yet.</p>
+  {% endfor %}
+</div>
+
+<h2>Gross revenue by title</h2>
+<table>
+  <tr><th>Game</th><th>Gross revenue</th></tr>
+  {% for r in revenue %}
+    <tr><td>{{ r.game__title }}</td><td>${{ r.gross|floatformat:2 }}</td></tr>
+  {% empty %}
+    <tr><td colspan="2" class="muted">No sales yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

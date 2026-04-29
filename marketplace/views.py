@@ -209,7 +209,14 @@ def checkout(request):
             messages.success(request, f"Order #{order.order_id} placed.")
             return redirect("marketplace:order_detail", pk=order.pk)
     else:
-        form = CheckoutForm()
+        # Pre-select the game if the user came from a "Buy now" link
+        # (e.g. /checkout/?game=3). Falls back to an empty form otherwise.
+        initial = {}
+        game_id = request.GET.get("game")
+        if game_id and game_id.isdigit():
+            if models.Game.objects.filter(pk=int(game_id)).exists():
+                initial["games"] = [int(game_id)]
+        form = CheckoutForm(initial=initial)
     return render(request, "orders/checkout.html", {"form": form})
 
 

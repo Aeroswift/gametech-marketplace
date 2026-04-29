@@ -45,8 +45,10 @@ Copy/paste each block from a fresh terminal, in order.
 ```bash
 brew install mysql pkg-config
 brew services start mysql
-mysql_secure_installation   # first-time only; accept defaults or set a root password
+mysql_secure_installation
 ```
+
+> First-time only. Accept the defaults, or set a root password when prompted.
 
 ### 2. Enter the project
 
@@ -71,8 +73,10 @@ pip install -r requirements.txt
 
 ```bash
 cp .env.example .env
-open -e .env                # set DB_PASSWORD to your MySQL root password, save, close
+open -e .env
 ```
+
+> In the editor, set `DB_PASSWORD=` to your MySQL root password, save, and close.
 
 ### 5. Create an empty database
 

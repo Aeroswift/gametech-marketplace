@@ -11,6 +11,14 @@ setlocal EnableDelayedExpansion
 
 cd /d "%~dp0"
 
+REM Add MySQL bin to PATH if mysql.exe is not already findable
+where mysql >nul 2>&1
+if errorlevel 1 (
+  for /d %%d in ("C:\Program Files\MySQL\MySQL Server *") do (
+    if exist "%%d\bin\mysql.exe" set "PATH=%%d\bin;%PATH%"
+  )
+)
+
 if not exist "manage.py" (
   echo Error: run_windows.bat must sit next to manage.py.
   pause & exit /b 1
@@ -44,13 +52,13 @@ if errorlevel 1 (
   echo.
   echo pip install failed. On Windows, mysqlclient needs the MySQL
   echo Connector/C libraries. Install MySQL Server with the C connector,
-  echo or run: pip install mysqlclient==2.2.4  (prebuilt wheel).
+  echo or run: pip install mysqlclient==2.2.4  ^(prebuilt wheel^).
   pause & exit /b 1
 )
 
 if not exist ".env" (
   echo.
-  set /p DB_PW_INPUT=Enter MySQL root password (blank if none):
+  set /p DB_PW_INPUT=Enter MySQL root password ^(blank if none^):
   copy /Y ".env.example" ".env" >nul
   if not "!DB_PW_INPUT!"=="" (
     powershell -NoProfile -Command "(Get-Content .env) -replace '^DB_PASSWORD=.*','DB_PASSWORD=!DB_PW_INPUT!' | Set-Content .env"
